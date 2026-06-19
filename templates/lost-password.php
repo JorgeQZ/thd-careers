@@ -40,7 +40,7 @@ if (!$is_reset_flow && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['pa
             if (is_wp_error($reset_result)) {
                 $error_message = 'Hubo un error al procesar tu solicitud.';
             } else {
-                $success_message = 'Revisa tu correo electrónico para las instrucciones.';
+                $success_message = 'Revisa tu correo electrónico para las instrucciones de recuperación.';
             }
         }
     }
@@ -244,6 +244,9 @@ document.addEventListener("DOMContentLoaded", function () {
         statusText.textContent = valid
             ? "Contraseña válida"
             : "La contraseña no cumple con los requisitos";
+
+        statusText.classList.toggle("valid", valid);
+        statusText.classList.toggle("invalid", !valid);
 
         return valid;
     }
