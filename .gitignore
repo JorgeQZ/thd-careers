@@ -41,6 +41,7 @@ build/
 *.tar
 *.tar.gz
 *.sql
+!docs/04_verificar_resultado.sql
 *.bak
 *.backup
 *.orig

@@ -1,0 +1,38 @@
+INSTRUCCIONES PARA ACTUALIZAR USERMETA DE CVS
+
+1. Desplegar el archivo PHP y el archivo CSV dentro del repositorio.
+
+El PHP debe quedar en:
+
+wp-content/client-mu-plugins/cli-update-cv-usermeta-from-csv.php
+
+El CSV debe quedar en:
+
+wp-content/client-mu-plugins/thd-cv-migration/data/cv-usermeta-updates.csv
+
+El CSV debe tener estas columnas:
+
+user_id,gcs_url_name,cv_gcs_url
+
+2. Ejecutar primero en modo validacion.
+
+Este comando NO modifica la base de datos:
+
+vip @APP.ENV -- wp --url=SITE_URL carreras update-cv-usermeta wp-content/client-mu-plugins/thd-cv-migration/data/cv-usermeta-updates.csv
+
+3. Revisar el resultado del dry-run.
+
+Confirmar que los user_id, gcs_url_name y cv_gcs_url sean correctos antes de aplicar cambios.
+
+4. Si todo esta correcto, ejecutar el mismo comando agregando --execute:
+
+vip @APP.ENV -- wp --url=SITE_URL carreras update-cv-usermeta wp-content/client-mu-plugins/thd-cv-migration/data/cv-usermeta-updates.csv --execute
+
+NOTAS IMPORTANTES
+
+- No usar wp eval.
+- No ejecutar los UPDATE SQL directamente.
+- No subir el CSV a uploads; en VIP uploads usa VIP Files y no es una ruta local confiable para fopen/fgetcsv.
+- El comando usa funciones core de WordPress: metadata_exists(), get_user_meta() y update_user_meta().
+- Probar primero en un ambiente que no sea produccion.
+- El CSV contiene datos sensibles. Al terminar la migracion, remover el CSV del repositorio y purgarlo del historial de git.
