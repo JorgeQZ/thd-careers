@@ -71,7 +71,8 @@ add_action('wp_ajax_add_favorite', 'add_favorite');
 function remove_favorite() {
     // Verificamos si el usuario está logueado
     if (is_user_logged_in()) {
-        $user_id = $_POST['user_id'];
+        // La sesión determina el propietario; no confiar en el user_id del cliente.
+        $user_id = get_current_user_id();
         $job_id = $_POST['job_id'];
 
         global $wpdb;

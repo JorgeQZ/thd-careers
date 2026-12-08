@@ -89,7 +89,6 @@ document.addEventListener("DOMContentLoaded", function () {
   function removeFavorite(jobId) {
     var data = {
       action: "remove_favorite",
-      user_id: favs_query_vars.currentUserId,
       job_id: jobId,
     };
 

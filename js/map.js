@@ -2,7 +2,10 @@
 let map = L.map('map').setView([24.5, -102.552784], 5); // Coordenadas y zoom inicial para México
 
 // Agregar capa de mapa base
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+const cartoMapKey = map_vars.carto_map_key || '';
+const cartoMapUrl = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png'
+    + (cartoMapKey ? '?key=' + encodeURIComponent(cartoMapKey) : '');
+L.tileLayer(cartoMapUrl, {
     maxZoom: 19,
     minZoom: 5,
 }).addTo(map);

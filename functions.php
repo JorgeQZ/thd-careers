@@ -418,6 +418,7 @@ function search_form_home_banner()
     wp_localize_script('map', 'map_vars', array(
         'theme_uri' => get_template_directory_uri(),
         'ajax_url' => admin_url('admin-ajax.php'),
+        'carto_map_key' => thd_get_carto_map_key(),
         'stores' => get_vacancies_by_store()
     ));
 

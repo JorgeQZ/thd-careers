@@ -2,6 +2,15 @@
 
 require_once 'load_stores_coordinates.php';
 
+function thd_get_carto_map_key()
+{
+    $key = function_exists('vip_get_env_var')
+        ? vip_get_env_var('CARRERAS_CARTO_MAP_KEY', '')
+        : getenv('CARRERAS_CARTO_MAP_KEY');
+
+    return is_string($key) ? trim($key) : '';
+}
+
 function display_map()
 {
     wp_enqueue_style('leaflet-styles', get_template_directory_uri() . '/css/leaflet.css');
@@ -14,6 +23,7 @@ function display_map()
     wp_localize_script('map', 'map_vars', array(
         'theme_uri' => get_template_directory_uri(),
         'ajax_url' => admin_url('admin-ajax.php'),
+        'carto_map_key' => thd_get_carto_map_key(),
         'stores' => get_vacancies_by_store()
 
     ));
